@@ -4,16 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Baraka Berenge | Cloud & Systems Engineer</title>
-    <link rel="stylesheet" href="index.css?v=4.0" />
+    <meta
+      name="description"
+      content="Baraka Pande Berenge: Computing & IT student building and running self-hosted Linux, Proxmox and Kubernetes (k3s) infrastructure. Seeking junior cloud and systems roles."
+    />
+    <meta name="theme-color" content="#0b0c10" />
+    <link rel="canonical" href="https://barakaberenge.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Baraka Berenge | Cloud & Systems Engineer" />
+    <meta
+      property="og:description"
+      content="Self-hosted Proxmox and Kubernetes (k3s) infrastructure, Terraform, and a real-time SOS platform. Seeking junior cloud and systems roles."
+    />
+    <meta property="og:url" content="https://barakaberenge.com/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ccd6f6'%3EB%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css?v=5.0" />
   </head>
   <body>
-    <!-- Liquid Crystal Background -->
+    <a class="skip-link" href="#about">Skip to content</a>
     <div class="liquid-bg"></div>
 
-    <!-- TOP NAVBAR (Frosted Glass, Scrolling Links) -->
-    <nav class="top-nav">
+    <!-- TOP NAVBAR -->
+    <nav class="top-nav" aria-label="Main">
       <div class="brand">
-        <h2>Baraka<span></span></h2>
+        <h2>Baraka<span>.</span></h2>
       </div>
 
       <div class="nav-links">
@@ -24,8 +47,8 @@
         <a href="#contact" class="nav-link">Contact</a>
       </div>
 
-      <!-- Live Telemetry HUD (Silver Pulse) -->
-      <div class="telemetry-hud">
+      <!-- Live Telemetry HUD -->
+      <div class="telemetry-hud" title="Live data from this site's own server">
         <span class="pulse-dot" id="api-status-dot"></span>
         <span class="hud-text"
           >Api Status: <span id="api-status" class="mono">--</span></span
@@ -45,39 +68,85 @@
       </div>
     </nav>
 
-    <!-- MAIN SCROLLING CONTENT -->
     <main class="content-area">
-      <!-- ================= 1. ABOUT & HERO SECTION ================= -->
+      <!-- ================= 1. ABOUT & HERO ================= -->
       <section id="about" class="scroll-section">
-        <div class="hero-header">
-          <h1 class="mega-title">
-            Cloud Systems & Infrastructure<br /><span class="text-crystal"
-              >Engineer</span
+        <div class="hero-grid">
+          <div class="hero-header">
+            <span class="status-badge"
+              ><span class="status-dot"></span>Open to junior cloud &amp;
+              systems roles</span
             >
-          </h1>
-          <p class="hero-desc">
-            I am Baraka Berenge. I design, deploy, and maintain secure,
-            self-hosted environments, containerized deployments, and
-            full-stack systems.
-          </p>
-          <div style="margin-top: 30px;">
-            <a href="/BARAKA PANDE BERENGE CV.pdf" class="cta-btn" target="_blank" style="display: inline-block; text-decoration: none;">Download CV</a>
+            <h1 class="mega-title">
+              I build and run<br />my own <span class="text-crystal">cloud.</span>
+            </h1>
+            <p class="hero-desc">
+              I'm Baraka, a Computing &amp; IT student in Italy. I design,
+              deploy and maintain self-hosted Linux, Proxmox and Kubernetes
+              (k3s) environments, and I learn infrastructure by operating it
+              every day.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="/Baraka%20Pande%20Berenge%20CV.pdf"
+                class="cta-btn"
+                target="_blank"
+                rel="noopener"
+                >Download CV</a
+              >
+              <a href="#projects" class="ghost-btn">View projects</a>
+            </div>
+          </div>
+
+          <!-- Terminal snapshot -->
+          <div class="terminal" aria-label="Terminal snapshot of my k3s cluster">
+            <div class="terminal-bar">
+              <span class="dot dot-r"></span><span class="dot dot-y"></span
+              ><span class="dot dot-g"></span>
+              <span class="terminal-title">homelab: snapshot</span>
+            </div>
+            <pre class="terminal-body"><span class="t-dim">$</span> kubectl get nodes
+NAME          STATUS   ROLES
+k8-master     <span class="t-ok">Ready</span>    control-plane
+k8sworker1    <span class="t-ok">Ready</span>    &lt;none&gt;
+k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
+
+<span class="t-dim">$</span> <span class="cursor"></span></pre>
+          </div>
+        </div>
+
+        <!-- Fact strip -->
+        <div class="fact-strip">
+          <div class="fact">
+            <span class="fact-num">3</span>
+            <span class="fact-label">node k3s cluster on Proxmox</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">0</span>
+            <span class="fact-label">inbound web ports (Cloudflare Tunnel)</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">2</span>
+            <span class="fact-label">Sentinel API replicas</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">95/100</span>
+            <span class="fact-label">Advanced Diploma, ITS Academy</span>
           </div>
         </div>
 
         <div class="bento-grid">
-          <!-- 1. CV Profile Card -->
+          <!-- Profile -->
           <div class="bento-card span-2">
-            <h3 class="card-title">Profile & Engineering Philosophy</h3>
+            <h3 class="card-title">Profile</h3>
             <p class="card-text">
-              I am an IT student currently pursuing a BSc (Honours) in Computing
-              & IT: Communications & Software at The Open University. I have a
-              strong interest in IT systems, cloud technologies, and scalable
-              infrastructure. I combine my academic learning with hands-on project
-              development, from architecting full-stack telemetry platforms to
-              deploying cloud-hosted applications. I am highly driven and
-              motivated to gain practical experience in IT support, systems
-              engineering, or audit-related roles.
+              I'm pursuing a BSc (Honours) in Computing &amp; IT at The Open
+              University, after an Advanced Diploma in Software Development
+              (ITS Academy, 95/100). Alongside my studies I run a Proxmox
+              homelab with a 3-node Kubernetes (k3s) cluster, publish services
+              through Cloudflare Tunnel and Tailscale, and build the platforms
+              that run on it. I'm looking for a junior cloud, systems or
+              infrastructure engineering role.
             </p>
             <div class="stat-row">
               <div class="stat-item">
@@ -85,45 +154,45 @@
                 <span class="stat-value">Italy</span>
               </div>
               <div class="stat-item">
-                <span class="stat-label">Education</span>
-                <span class="stat-value"
-                  >BSc Computing & IT: Communications & Software</span
-                >
+                <span class="stat-label">Studying</span>
+                <span class="stat-value">BSc (Hons) Computing &amp; IT</span>
               </div>
-            </div>            
+              <div class="stat-item">
+                <span class="stat-label">Languages</span>
+                <span class="stat-value">English, Italian (B2)</span>
+              </div>
+            </div>
           </div>
-          <!-- CLOSES THE PROFILE CARD -->
 
-          <!-- 2. Core Skills Card -->
+          <!-- Skills -->
           <div class="bento-card span-1">
             <h3 class="card-title">Core Competencies</h3>
             <div class="skills-wrapper">
               <span class="skill-tag">Linux (Ubuntu/Debian)</span>
               <span class="skill-tag">Proxmox VE</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">Cloudflare Tunnels</span>
-              <span class="skill-tag">AWS Fundamentals</span>
-              <span class="skill-tag">GitHub Actions (CI/CD)</span>
-              <span class="skill-tag">Python (Flask) & REST</span>
-              <span class="skill-tag">Nginx Reverse Proxy</span>
-              <span class="skill-tag">PostgreSQL & SQLite</span>
-              <span class="skill-tag">Terraform</span>
-              <span class="skill-tag">Javascript</span>
               <span class="skill-tag">Kubernetes (K3s)</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Terraform</span>
+              <span class="skill-tag">GitHub Actions (CI/CD)</span>
+              <span class="skill-tag">Cloudflare Tunnels</span>
               <span class="skill-tag">Tailscale</span>
+              <span class="skill-tag">Nginx Reverse Proxy</span>
               <span class="skill-tag">AWS (S3, Lambda, DynamoDB)</span>
-
-
+              <span class="skill-tag">Python (Flask) &amp; REST</span>
+              <span class="skill-tag">PostgreSQL &amp; SQLite</span>
+              <span class="skill-tag">JavaScript</span>
             </div>
           </div>
-          <!-- ===  SOCIAL LINKS CARD === -->
+
+          <!-- Social cards -->
           <a
             href="https://www.linkedin.com/in/baraka-pande-berenge-3529ba259/"
             target="_blank"
+            rel="noopener"
             class="bento-card span-1 social-card"
           >
             <div class="social-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
               </svg>
             </div>
@@ -133,10 +202,11 @@
           <a
             href="https://github.com/BERENGEZ"
             target="_blank"
+            rel="noopener"
             class="bento-card span-1 social-card"
           >
             <div class="social-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
               </svg>
             </div>
@@ -148,7 +218,7 @@
             class="bento-card span-1 social-card"
           >
             <div class="social-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
@@ -158,11 +228,11 @@
         </div>
       </section>
 
-      <!-- ================= 2. PROJECTS SECTION ================= -->
+      <!-- ================= 2. PROJECTS ================= -->
       <section id="projects" class="scroll-section">
         <div class="section-heading">
           <h2>Featured <span>Projects</span></h2>
-          <p>End-to-end systems engineered from the ground up.</p>
+          <p>Systems I built, run and keep fixing.</p>
         </div>
 
         <div class="bento-grid">
@@ -172,15 +242,24 @@
               <div class="card-icon">🛡️</div>
               <h3 class="card-title">Project Sentinel</h3>
               <p class="card-text">
-                A self-hosted, real-time hardware telemetry and family-safety platform featuring group-isolated SOS alerts and an incident audit log.
+                A self-hosted device-tracking and hardware-telemetry platform
+                with an opt-in Care Circle and a four-stage SOS system. It runs
+                on my k3s cluster behind a Cloudflare Tunnel.
               </p>
+              <ul class="check-list">
+                <li>Real-time SOS alerts with Flask-SocketIO, isolated per circle</li>
+                <li>Security fixes: session-bound SOS (IDOR), CSRF protection, stored-XSS hardening, secure invite codes</li>
+                <li>Low-battery and offline alerts, 30-day telemetry retention, account self-deletion</li>
+                <li>GitHub Actions CI/CD pipeline on every push</li>
+              </ul>
               <div class="project-tech">
-                Python • Flask • K3s • PostgreSQL • Socket.IO
+                Python • Flask • Socket.IO • PostgreSQL • K3s • Docker
               </div>
             </div>
             <a
               href="https://sentinel.barakaberenge.com"
               target="_blank"
+              rel="noopener"
               class="project-link"
               >View System ↗</a
             >
@@ -192,16 +271,37 @@
               <div class="card-icon">🥟</div>
               <h3 class="card-title">Snack Haven</h3>
               <p class="card-text">
-                An e-commerce platform initially deployed on AWS to learn cloud workflows, subsequently migrated to a self-hosted Proxmox environment.
+                A full e-commerce site, first deployed on AWS to learn cloud
+                workflows, then migrated to my self-hosted Proxmox environment.
               </p>
-              <div class="project-tech">Proxmox • Linux VM • Nginx • Migrated from AWS</div>
+              <div class="project-tech">
+                Proxmox • Linux VM • Nginx • Migrated from AWS
+              </div>
             </div>
             <a
               href="https://snackhaven.barakaberenge.com"
               target="_blank"
+              rel="noopener"
               class="project-link"
               >View App ↗</a
             >
+          </div>
+
+          <!-- Homelab -->
+          <div class="bento-card span-3 project-layout">
+            <div class="project-content">
+              <div class="card-icon">🖥️</div>
+              <h3 class="card-title">Self-Hosted Homelab</h3>
+              <p class="card-text">
+                The platform under everything above: a Proxmox VE host running
+                Ubuntu VMs, a 3-node k3s cluster, Docker, Portainer and Uptime
+                Kuma. Services are published through Cloudflare Tunnel with no
+                inbound web ports, and I reach the machines over Tailscale.
+              </p>
+              <div class="project-tech">
+                Proxmox VE • k3s • Cloudflare Tunnel • Tailscale • ufw • Uptime Kuma
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -213,22 +313,22 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Experience Timeline -->
           <div class="bento-card span-2">
             <h3 class="card-title">Experience</h3>
 
             <div class="timeline-entry">
               <div class="timeline-header">
                 <h4>
-                  IT Full Stack Programmer
+                  IT Intern
                   <span class="crystal-accent">@ Onda Informatica</span>
                 </h4>
                 <span class="timeline-date">Nov 2023 &ndash; June 2024</span>
               </div>
               <p class="timeline-text">
-                Worked collaboratively on web applications, contributing to
-                frontend UI and backend features while gaining practical
-                experience in software architecture and system integration.
+                Internship during my ITS Academy diploma. Operated the plant's
+                production tracking system for steel blooms straight after
+                heating, and got my first exposure to how a company's IT
+                systems support daily operations.
               </p>
             </div>
 
@@ -237,26 +337,25 @@
             <div class="timeline-entry">
               <div class="timeline-header">
                 <h4>
-                  Administration Support
+                  Reception &amp; Administration
                   <span class="crystal-accent">@ UIL Pineto</span>
                 </h4>
                 <span class="timeline-date">Nov 2021 &ndash; June 2022</span>
               </div>
               <p class="timeline-text">
-                Managed customer inquiries and administrative tasks in a
-                fast-paced environment, utilizing computer systems for efficient
-                data organization.
+                Handled customer inquiries and administrative tasks in a
+                fast-paced environment, using computer systems to keep data
+                organised.
               </p>
             </div>
           </div>
 
-          <!-- Education -->
           <div class="bento-card span-1">
             <div class="card-icon">🎓</div>
             <h3 class="card-title">Education</h3>
 
             <div class="timeline-entry">
-              <h4>BSc (Hons) Computing & IT</h4>
+              <h4>BSc (Hons) Computing &amp; IT</h4>
               <p class="timeline-text">
                 The Open University (Online)<br /><span class="crystal-accent"
                   >2025 - Present</span
@@ -267,9 +366,9 @@
             <div class="timeline-divider"></div>
 
             <div class="timeline-entry">
-              <h4>Advanced Diploma in Programming</h4>
+              <h4>Advanced Diploma in Software Development</h4>
               <p class="timeline-text">
-                Italy | Final Grade: 95%<br /><span class="crystal-accent"
+                ITS Academy, Italy | 95/100<br /><span class="crystal-accent"
                   >2022 - 2024</span
                 >
               </p>
@@ -278,18 +377,56 @@
         </div>
       </section>
 
-      <!-- ================= 4. ARCHITECTURE TAB ================= -->
+      <!-- ================= 4. ARCHITECTURE ================= -->
       <section id="architecture" class="scroll-section">
         <div class="section-heading">
           <h2>System <span>Architecture</span></h2>
-          <p>
-            Traffic flow and live infrastructure telemetry for this exact
-            domain.
-          </p>
+          <p>How a request reaches the services on this domain.</p>
         </div>
 
         <div class="bento-grid">
-          <!-- Proof of Work Stats -->
+          <!-- Diagram -->
+          <div class="bento-card span-3 diagram-card">
+            <svg
+              class="arch"
+              viewBox="0 0 900 290"
+              role="img"
+              aria-label="Request flow: visitor, Cloudflare, cloudflared tunnel, Proxmox host, then a portfolio VM and a three-node k3s cluster running Sentinel"
+            >
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#8892b0" />
+                </marker>
+              </defs>
+
+              <g class="a-box"><rect x="10" y="110" width="120" height="60" rx="10" /><text x="70" y="145" text-anchor="middle">Visitor</text></g>
+              <g class="a-box"><rect x="180" y="110" width="130" height="60" rx="10" /><text x="245" y="136" text-anchor="middle">Cloudflare</text><text x="245" y="155" text-anchor="middle" class="a-sub">DNS + TLS</text></g>
+              <g class="a-box"><rect x="360" y="110" width="130" height="60" rx="10" /><text x="425" y="136" text-anchor="middle">cloudflared</text><text x="425" y="155" text-anchor="middle" class="a-sub">outbound tunnel</text></g>
+
+              <g class="a-host"><rect x="540" y="20" width="350" height="250" rx="14" /><text x="560" y="45" class="a-sub">Proxmox VE host</text></g>
+
+              <g class="a-box"><rect x="565" y="65" width="300" height="70" rx="10" /><text x="715" y="92" text-anchor="middle">Portfolio VM</text><text x="715" y="112" text-anchor="middle" class="a-sub">Nginx + Gunicorn (Flask API)</text></g>
+
+              <g class="a-box"><rect x="565" y="155" width="300" height="95" rx="10" /><text x="715" y="178" text-anchor="middle">k3s cluster</text><text x="715" y="198" text-anchor="middle" class="a-sub">Sentinel API + PostgreSQL</text>
+                <rect x="580" y="212" width="85" height="26" rx="6" class="a-node" /><text x="622" y="229" text-anchor="middle" class="a-sub">master</text>
+                <rect x="672" y="212" width="85" height="26" rx="6" class="a-node" /><text x="714" y="229" text-anchor="middle" class="a-sub">worker 1</text>
+                <rect x="764" y="212" width="85" height="26" rx="6" class="a-node" /><text x="806" y="229" text-anchor="middle" class="a-sub">worker 2</text>
+              </g>
+
+              <path d="M130 140 H178" class="a-line" marker-end="url(#arrow)" />
+              <path d="M310 140 H358" class="a-line" marker-end="url(#arrow)" />
+              <path d="M490 140 H538" class="a-line" marker-end="url(#arrow)" />
+              <path d="M538 140 H520 V100 H563" class="a-line" marker-end="url(#arrow)" />
+              <path d="M520 140 V202 H563" class="a-line" marker-end="url(#arrow)" />
+            </svg>
+            <p class="diagram-note">
+              No inbound web ports are open on my network. The tunnel connects
+              outward to Cloudflare, and I administer the machines over
+              Tailscale.
+            </p>
+          </div>
+
+          <!-- Live stats -->
           <div class="bento-card span-1">
             <h3 class="card-title">Live Infrastructure</h3>
             <p class="card-text">
@@ -299,28 +436,21 @@
             <div class="live-stats-box">
               <div class="stat-item">
                 <span class="stat-label">Server Uptime</span>
-                <span class="stat-value crystal-accent" id="sys-uptime"
-                  >--</span
-                >
+                <span class="stat-value crystal-accent" id="sys-uptime">--</span>
               </div>
               <div class="stat-item">
                 <span class="stat-label">Unique Views</span>
-                <span class="stat-value crystal-accent" id="visitor-count"
-                  >--</span
-                >
+                <span class="stat-value crystal-accent" id="visitor-count">--</span>
               </div>
             </div>
           </div>
 
-          <!-- Configuration Toggle Cards -->
+          <!-- Config toggles -->
           <div class="bento-card span-2">
             <h3 class="card-title">Production Configurations</h3>
 
             <div class="config-item">
-              <button
-                class="config-btn"
-                onclick="toggleConfig('cfg-nginx', this)"
-              >
+              <button class="config-btn" onclick="toggleConfig('cfg-nginx', this)">
                 <span>Nginx Reverse Proxy (sites-available)</span>
                 <span class="toggle-icon">▼</span>
               </button>
@@ -348,18 +478,11 @@
             </div>
 
             <div class="config-item" style="margin-top: 10px">
-              <button
-                class="config-btn"
-                onclick="toggleConfig('cfg-gunicorn', this)"
-              >
+              <button class="config-btn" onclick="toggleConfig('cfg-gunicorn', this)">
                 <span>Gunicorn systemd Service</span>
                 <span class="toggle-icon">▼</span>
               </button>
-              <div
-                id="cfg-gunicorn"
-                class="config-content"
-                style="display: none"
-              >
+              <div id="cfg-gunicorn" class="config-content" style="display: none">
                 <pre><code>[Unit]
 Description=Gunicorn instance to serve Flask API
 After=network.target
@@ -378,40 +501,40 @@ WantedBy=multi-user.target</code></pre>
             </div>
           </div>
 
-          <!-- Lessons Learned Card -->
-          <div class="bento-card" style="grid-column: 1 / -1;">
+          <!-- Lessons -->
+          <div class="bento-card span-3">
             <h3 class="card-title">Lessons Learned</h3>
-            <ul class="card-text" style="list-style-type: disc; margin-left: 20px; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
-              <li><strong>Networking:</strong> Forced HTTP/2 on <code>cloudflared</code> to fix persistent 502 errors caused by UDP/QUIC NAT collisions.</li>
-              <li><strong>Orchestration:</strong> Transitioned from Docker Compose to a 3-node K3s cluster to decouple stateful data and enable zero-downtime rolling updates.</li>
-              <li><strong>Security:</strong> Identified and patched an IDOR (Insecure Direct Object Reference) vulnerability in my custom SOS API to ensure strict session-bound token validation.</li>
+            <ul class="check-list">
+              <li><strong>Networking:</strong> forced HTTP/2 on <code>cloudflared</code> to fix persistent 502 errors caused by UDP/QUIC NAT collisions.</li>
+              <li><strong>Orchestration:</strong> moved Sentinel from Docker Compose to a 3-node k3s cluster, which gives rolling updates for the API and a separate place for stateful data.</li>
+              <li><strong>Security:</strong> found and fixed an IDOR in my SOS API by binding every request to the logged-in session, then added CSRF protection and output escaping.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- ============ 5. CONTACT / CTA ============= -->
+      <!-- ============ 5. CONTACT ============= -->
       <section id="contact" class="scroll-section">
         <div class="cta-block">
           <h2>Wanna Reach Out?</h2>
-          <p>I will be delighted to hear from you!</p>
-          <a href="mailto:berengez@protn.me" class="cta-btn"
+          <p>I'd be glad to hear from you.</p>
+          <a href="mailto:berengez@proton.me" class="cta-btn"
             >Start a Conversation ✉</a
           >
         </div>
       </section>
 
-      <!-- Global Footer -->
       <footer class="site-footer">
         <div class="footer-content">
           <div class="footer-text">
             <p>&copy; 2026 Baraka Pande Berenge.</p>
-          </div>         
+          </div>
         </div>
       </footer>
     </main>
 
-    <script src="java-script/app.js?v=4.0"></script>
-    <script src="java-script/dashboard.js?v=4.0"></script>
+    <script src="java-script/app.js?v=5.0"></script>
+    <script src="java-script/dashboard.js?v=5.0"></script>
+    <script src="java-script/effects.js?v=5.0"></script>
   </body>
 </html>
