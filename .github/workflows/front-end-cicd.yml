@@ -55,4 +55,4 @@ jobs:
       - name: Deploy Backend API
         run: |
           mkdir -p /home/berengez_cloud/api-backend
-          cp api.py /home/berengez_cloud/api-backend/api.py
+          cp app.py /home/berengez_cloud/api-backend/app.py
