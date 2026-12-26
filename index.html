@@ -3,20 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Baraka Berenge | Cloud & Systems Engineer</title>
+    <title>Baraka Berenge | Junior Cloud & Systems Engineer</title>
     <meta
       name="description"
-      content="Baraka Pande Berenge: Computing & IT student building and running self-hosted Linux, Proxmox and Kubernetes (k3s) infrastructure. Seeking junior cloud and systems roles."
+      content="Baraka Pande Berenge: Computing & IT student running self-hosted production services on Linux, Proxmox and Docker, with AWS and Terraform projects. Seeking junior cloud and systems roles."
     />
     <meta name="theme-color" content="#0b0c10" />
     <link rel="canonical" href="https://barakaberenge.com/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Baraka Berenge | Cloud & Systems Engineer" />
+    <meta property="og:title" content="Baraka Berenge | Junior Cloud & Systems Engineer" />
     <meta
       property="og:description"
-      content="Self-hosted Proxmox and Kubernetes (k3s) infrastructure, Terraform, and a real-time SOS platform. Seeking junior cloud and systems roles."
+      content="Self-hosted production services on Proxmox and Docker, AWS serverless with Terraform, and a real-time SOS platform. Seeking junior cloud and systems roles."
     />
     <meta property="og:url" content="https://barakaberenge.com/" />
+    <meta property="og:image" content="https://barakaberenge.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ccd6f6'%3EB%3C/text%3E%3C/svg%3E"
@@ -24,10 +28,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="index.css?v=5.0" />
+    <link rel="stylesheet" href="index.css?v=5.2" />
   </head>
   <body>
     <a class="skip-link" href="#about">Skip to content</a>
@@ -42,29 +46,10 @@
       <div class="nav-links">
         <a href="#about" class="nav-link">About</a>
         <a href="#projects" class="nav-link">Projects</a>
+        <a href="#lessons" class="nav-link">Lessons</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#architecture" class="nav-link">Architecture</a>
         <a href="#contact" class="nav-link">Contact</a>
-      </div>
-
-      <!-- Live Telemetry HUD -->
-      <div class="telemetry-hud" title="Live data from this site's own server">
-        <span class="pulse-dot" id="api-status-dot"></span>
-        <span class="hud-text"
-          >Api Status: <span id="api-status" class="mono">--</span></span
-        >
-        <span class="hud-divider">|</span>
-        <span class="hud-text"
-          >RAM: <span id="sys-ram" class="mono">--</span></span
-        >
-        <span class="hud-divider">|</span>
-        <span class="hud-text"
-          >CPU Usage: <span id="sys-cpu" class="mono">--</span></span
-        >
-        <span class="hud-divider">|</span>
-        <span class="hud-text"
-          >Response Time: <span id="api-latency" class="mono">--</span></span
-        >
       </div>
     </nav>
 
@@ -82,9 +67,9 @@
             </h1>
             <p class="hero-desc">
               I'm Baraka, a Computing &amp; IT student in Italy. I design,
-              deploy and maintain self-hosted Linux, Proxmox and Kubernetes
-              (k3s) environments, and I learn infrastructure by operating it
-              every day.
+              deploy and maintain self-hosted services on Linux, Proxmox and
+              Docker, build on AWS with Terraform, and learn infrastructure by
+              operating it every day.
             </p>
             <div class="hero-actions">
               <a
@@ -98,19 +83,21 @@
             </div>
           </div>
 
-          <!-- Terminal snapshot -->
-          <div class="terminal" aria-label="Terminal snapshot of my k3s cluster">
+          <!-- Live terminal, filled in by dashboard.js -->
+          <div class="terminal" aria-label="Live status from this site's own server">
             <div class="terminal-bar">
               <span class="dot dot-r"></span><span class="dot dot-y"></span
               ><span class="dot dot-g"></span>
-              <span class="terminal-title">homelab: snapshot</span>
+              <span class="terminal-title">live from my server</span>
             </div>
-            <pre class="terminal-body"><span class="t-dim">$</span> kubectl get nodes
-NAME          STATUS   ROLES
-k8-master     <span class="t-ok">Ready</span>    control-plane
-k8sworker1    <span class="t-ok">Ready</span>    &lt;none&gt;
-k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
-
+            <pre class="terminal-body"><span class="t-dim">$</span> curl -s https://barakaberenge.com/api/telemetry \
+    | jq '{status, version, uptime, ram_usage}'
+{
+  "status": "<span class="t-ok" data-stat="status">--</span>",
+  "version": "<span data-stat="version">--</span>",
+  "uptime": "<span data-stat="uptime">--</span>",
+  "ram_usage": "<span data-stat="ram_usage">--</span>"
+}
 <span class="t-dim">$</span> <span class="cursor"></span></pre>
           </div>
         </div>
@@ -119,15 +106,15 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
         <div class="fact-strip">
           <div class="fact">
             <span class="fact-num">3</span>
-            <span class="fact-label">node k3s cluster on Proxmox</span>
+            <span class="fact-label">public sites served from my homelab</span>
           </div>
           <div class="fact">
             <span class="fact-num">0</span>
             <span class="fact-label">inbound web ports (Cloudflare Tunnel)</span>
           </div>
           <div class="fact">
-            <span class="fact-num">2</span>
-            <span class="fact-label">Sentinel API replicas</span>
+            <span class="fact-num">2028</span>
+            <span class="fact-label">BSc (Hons) Computing &amp; IT, expected</span>
           </div>
           <div class="fact">
             <span class="fact-num">95/100</span>
@@ -143,15 +130,16 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
               I'm pursuing a BSc (Honours) in Computing &amp; IT at The Open
               University, after an Advanced Diploma in Software Development
               (ITS Academy, 95/100). Alongside my studies I run a Proxmox
-              homelab with a 3-node Kubernetes (k3s) cluster, publish services
-              through Cloudflare Tunnel and Tailscale, and build the platforms
-              that run on it. I'm looking for a junior cloud, systems or
+              homelab that serves my own production sites through Cloudflare
+              Tunnel, and I use it to test new tools such as Kubernetes (k3s).
+              I first built this site as a serverless project on AWS with
+              Terraform. I'm looking for a junior cloud, systems or
               infrastructure engineering role.
             </p>
             <div class="stat-row">
               <div class="stat-item">
                 <span class="stat-label">Based in</span>
-                <span class="stat-value">Italy</span>
+                <span class="stat-value">Italy (EU long-term resident)</span>
               </div>
               <div class="stat-item">
                 <span class="stat-label">Studying</span>
@@ -168,18 +156,18 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
           <div class="bento-card span-1">
             <h3 class="card-title">Core Competencies</h3>
             <div class="skills-wrapper">
-              <span class="skill-tag">Linux (Ubuntu/Debian)</span>
-              <span class="skill-tag">Proxmox VE</span>
-              <span class="skill-tag">Kubernetes (K3s)</span>
-              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">AWS (S3, Lambda, API Gateway, DynamoDB)</span>
               <span class="skill-tag">Terraform</span>
               <span class="skill-tag">GitHub Actions (CI/CD)</span>
-              <span class="skill-tag">Cloudflare Tunnels</span>
+              <span class="skill-tag">Linux (Ubuntu/Debian)</span>
+              <span class="skill-tag">Docker &amp; Compose</span>
+              <span class="skill-tag">Proxmox VE</span>
+              <span class="skill-tag">Kubernetes (k3s, lab)</span>
+              <span class="skill-tag">Nginx</span>
+              <span class="skill-tag">Cloudflare Tunnel</span>
               <span class="skill-tag">Tailscale</span>
-              <span class="skill-tag">Nginx Reverse Proxy</span>
-              <span class="skill-tag">AWS (S3, Lambda, DynamoDB)</span>
               <span class="skill-tag">Python (Flask) &amp; REST</span>
-              <span class="skill-tag">PostgreSQL &amp; SQLite</span>
+              <span class="skill-tag">PostgreSQL</span>
               <span class="skill-tag">JavaScript</span>
             </div>
           </div>
@@ -242,27 +230,25 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
               <div class="card-icon">🛡️</div>
               <h3 class="card-title">Project Sentinel</h3>
               <p class="card-text">
-                A self-hosted device-tracking and hardware-telemetry platform
-                with an opt-in Care Circle and a four-stage SOS system. It runs
-                on my k3s cluster behind a Cloudflare Tunnel.
+                A self-hosted device-tracking and telemetry platform with an
+                opt-in Care Circle and a four-stage SOS system. It runs in
+                production on Docker Compose, behind a Cloudflare Tunnel.
               </p>
               <ul class="check-list">
                 <li>Real-time SOS alerts with Flask-SocketIO, isolated per circle</li>
                 <li>Security fixes: session-bound SOS (IDOR), CSRF protection, stored-XSS hardening, secure invite codes</li>
                 <li>Low-battery and offline alerts, 30-day telemetry retention, account self-deletion</li>
-                <li>GitHub Actions CI/CD pipeline on every push</li>
+                <li>GitHub Actions workflow that builds and deploys with Docker Compose</li>
+                <li>Earlier version also deployed to a 3-node k3s cluster in my homelab</li>
               </ul>
               <div class="project-tech">
-                Python • Flask • Socket.IO • PostgreSQL • K3s • Docker
+                Python • Flask • Socket.IO • PostgreSQL • Docker Compose • GitHub Actions
               </div>
             </div>
-            <a
-              href="https://sentinel.barakaberenge.com"
-              target="_blank"
-              rel="noopener"
-              class="project-link"
-              >View System ↗</a
-            >
+            <div class="project-links">
+              <a href="https://sentinel.barakaberenge.com" target="_blank" rel="noopener" class="project-link">View system ↗</a>
+              <a href="https://github.com/BERENGEZ/sentinel-telemetry-system" target="_blank" rel="noopener" class="project-link">Source code ↗</a>
+            </div>
           </div>
 
           <!-- Snack Haven -->
@@ -271,42 +257,78 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
               <div class="card-icon">🥟</div>
               <h3 class="card-title">Snack Haven</h3>
               <p class="card-text">
-                A full e-commerce site, first deployed on AWS to learn cloud
-                workflows, then migrated to my self-hosted Proxmox environment.
+                A demo e-commerce site for Swahili snacks, with a menu, cart and
+                checkout. I designed and built it from scratch and host it on
+                my own server.
               </p>
               <div class="project-tech">
-                Proxmox • Linux VM • Nginx • Migrated from AWS
+                Python • JavaScript • Nginx • Proxmox
               </div>
             </div>
-            <a
-              href="https://snackhaven.barakaberenge.com"
-              target="_blank"
-              rel="noopener"
-              class="project-link"
-              >View App ↗</a
-            >
+            <div class="project-links">
+              <a href="https://snackhaven.barakaberenge.com" target="_blank" rel="noopener" class="project-link">View app ↗</a>
+              <a href="https://github.com/BERENGEZ/snack-haven" target="_blank" rel="noopener" class="project-link">Source code ↗</a>
+            </div>
           </div>
 
           <!-- Homelab -->
-          <div class="bento-card span-3 project-layout">
+          <div class="bento-card span-2 project-layout">
             <div class="project-content">
               <div class="card-icon">🖥️</div>
               <h3 class="card-title">Self-Hosted Homelab</h3>
               <p class="card-text">
-                The platform under everything above: a Proxmox VE host running
-                Ubuntu VMs, a 3-node k3s cluster, Docker, Portainer and Uptime
-                Kuma. Services are published through Cloudflare Tunnel with no
-                inbound web ports, and I reach the machines over Tailscale.
+                The platform under my live sites: a Proxmox VE host running
+                Ubuntu VMs, Docker, Portainer and Uptime Kuma, plus a 3-node
+                k3s cluster for Kubernetes practice. Services are published
+                through Cloudflare Tunnel with no inbound web ports, and I
+                reach the machines over Tailscale.
               </p>
               <div class="project-tech">
-                Proxmox VE • k3s • Cloudflare Tunnel • Tailscale • ufw • Uptime Kuma
+                Proxmox VE • Docker • k3s • Cloudflare Tunnel • Tailscale • ufw • Uptime Kuma
               </div>
+            </div>
+          </div>
+
+          <!-- This portfolio -->
+          <div class="bento-card span-1 project-layout">
+            <div class="project-content">
+              <div class="card-icon">☁️</div>
+              <h3 class="card-title">This Portfolio</h3>
+              <p class="card-text">
+                Migrated from AWS to my own Proxmox server after the free tier
+                ended. The status shown on this page is read live from that
+                server.
+              </p>
+              <div class="project-tech">
+                AWS • Terraform • Python • Nginx • GitHub Actions
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/BERENGEZ/aws-cloud-resume-challenge" target="_blank" rel="noopener" class="project-link">Source code ↗</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============ 3. EXPERIENCE & EDUCATION ========= -->
+      <!-- ============ 3. LESSONS ============= -->
+      <section id="lessons" class="scroll-section">
+        <div class="section-heading">
+          <h2>Lessons <span>Learned</span></h2>
+          <p>What broke, and what I did about it.</p>
+        </div>
+        <div class="bento-grid">
+          <div class="bento-card span-3">
+            <ul class="check-list">
+              <li><strong>Networking:</strong> forced HTTP/2 on <code>cloudflared</code> to fix persistent 502 errors caused by UDP/QUIC NAT collisions.</li>
+              <li><strong>Orchestration:</strong> an earlier version of Sentinel on my 3-node k3s cluster went down when both workers lost contact with the master, most likely after my home network's addresses changed. The database storage appears to have been tied to one worker, so PostgreSQL could not restart elsewhere and Sentinel kept crashing without it. What I took from it: give nodes fixed addresses, and plan where stateful data lives before relying on a cluster. Production runs on Docker Compose.</li>
+              <li><strong>Deployment:</strong> found that a renamed file left the server running an old version of this site's API while every deploy still showed green. The pipeline now checks which commit is live and fails if it is the wrong one.</li>
+              <li><strong>Security:</strong> found and fixed an IDOR in my SOS API by binding every request to the logged-in session, then added CSRF protection and output escaping.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. EXPERIENCE & EDUCATION ========= -->
       <section id="experience" class="scroll-section">
         <div class="section-heading">
           <h2>Professional <span>Background</span></h2>
@@ -325,10 +347,10 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
                 <span class="timeline-date">Nov 2023 &ndash; June 2024</span>
               </div>
               <p class="timeline-text">
-                Internship during my ITS Academy diploma. Operated the plant's
-                production tracking system for steel blooms straight after
-                heating, and got my first exposure to how a company's IT
-                systems support daily operations.
+                Operated and monitored a production tracking system for hot steel
+                blooms leaving the furnace, and worked within a software
+                development team to follow how its data moved between systems.
+                Internship completed during my ITS Academy diploma.
               </p>
             </div>
 
@@ -358,7 +380,7 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
               <h4>BSc (Hons) Computing &amp; IT</h4>
               <p class="timeline-text">
                 The Open University (Online)<br /><span class="crystal-accent"
-                  >2025 - Present</span
+                  >2025 - Present, expected 2028</span
                 >
               </p>
             </div>
@@ -373,11 +395,23 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
                 >
               </p>
             </div>
+
+            <div class="timeline-divider"></div>
+
+            <div class="timeline-entry">
+              <h4>Cisco Networking Academy</h4>
+              <p class="timeline-text">
+                Network Technician Career Path<br />Linux Unhatched<br /><span
+                  class="crystal-accent"
+                  >Completed June 2026</span
+                >
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= 4. ARCHITECTURE ================= -->
+      <!-- ================= 5. ARCHITECTURE ================= -->
       <section id="architecture" class="scroll-section">
         <div class="section-heading">
           <h2>System <span>Architecture</span></h2>
@@ -389,9 +423,9 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
           <div class="bento-card span-3 diagram-card">
             <svg
               class="arch"
-              viewBox="0 0 900 290"
+              viewBox="0 0 900 270"
               role="img"
-              aria-label="Request flow: visitor, Cloudflare, cloudflared tunnel, Proxmox host, then a portfolio VM and a three-node k3s cluster running Sentinel"
+              aria-label="Request flow: visitor, Cloudflare, cloudflared tunnel, Proxmox host, then the portfolio VM and Sentinel on Docker Compose"
             >
               <defs>
                 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -403,21 +437,16 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
               <g class="a-box"><rect x="180" y="110" width="130" height="60" rx="10" /><text x="245" y="136" text-anchor="middle">Cloudflare</text><text x="245" y="155" text-anchor="middle" class="a-sub">DNS + TLS</text></g>
               <g class="a-box"><rect x="360" y="110" width="130" height="60" rx="10" /><text x="425" y="136" text-anchor="middle">cloudflared</text><text x="425" y="155" text-anchor="middle" class="a-sub">outbound tunnel</text></g>
 
-              <g class="a-host"><rect x="540" y="20" width="350" height="250" rx="14" /><text x="560" y="45" class="a-sub">Proxmox VE host</text></g>
+              <g class="a-host"><rect x="540" y="20" width="350" height="230" rx="14" /><text x="560" y="45" class="a-sub">Proxmox VE host</text></g>
 
               <g class="a-box"><rect x="565" y="65" width="300" height="70" rx="10" /><text x="715" y="92" text-anchor="middle">Portfolio VM</text><text x="715" y="112" text-anchor="middle" class="a-sub">Nginx + Gunicorn (Flask API)</text></g>
 
-              <g class="a-box"><rect x="565" y="155" width="300" height="95" rx="10" /><text x="715" y="178" text-anchor="middle">k3s cluster</text><text x="715" y="198" text-anchor="middle" class="a-sub">Sentinel API + PostgreSQL</text>
-                <rect x="580" y="212" width="85" height="26" rx="6" class="a-node" /><text x="622" y="229" text-anchor="middle" class="a-sub">master</text>
-                <rect x="672" y="212" width="85" height="26" rx="6" class="a-node" /><text x="714" y="229" text-anchor="middle" class="a-sub">worker 1</text>
-                <rect x="764" y="212" width="85" height="26" rx="6" class="a-node" /><text x="806" y="229" text-anchor="middle" class="a-sub">worker 2</text>
-              </g>
+              <g class="a-box"><rect x="565" y="155" width="300" height="70" rx="10" /><text x="715" y="182" text-anchor="middle">Sentinel (Docker Compose)</text><text x="715" y="202" text-anchor="middle" class="a-sub">Gunicorn (Flask) + PostgreSQL</text></g>
 
               <path d="M130 140 H178" class="a-line" marker-end="url(#arrow)" />
               <path d="M310 140 H358" class="a-line" marker-end="url(#arrow)" />
-              <path d="M490 140 H538" class="a-line" marker-end="url(#arrow)" />
-              <path d="M538 140 H520 V100 H563" class="a-line" marker-end="url(#arrow)" />
-              <path d="M520 140 V202 H563" class="a-line" marker-end="url(#arrow)" />
+              <path d="M490 140 H520 V100 H563" class="a-line" marker-end="url(#arrow)" />
+              <path d="M520 140 V190 H563" class="a-line" marker-end="url(#arrow)" />
             </svg>
             <p class="diagram-note">
               No inbound web ports are open on my network. The tunnel connects
@@ -435,12 +464,16 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
             </p>
             <div class="live-stats-box">
               <div class="stat-item">
-                <span class="stat-label">Server Uptime</span>
-                <span class="stat-value crystal-accent" id="sys-uptime">--</span>
+                <span class="stat-label">API Status</span>
+                <span class="stat-value crystal-accent" data-stat="status">--</span>
               </div>
               <div class="stat-item">
-                <span class="stat-label">Unique Views</span>
-                <span class="stat-value crystal-accent" id="visitor-count">--</span>
+                <span class="stat-label">Server Uptime</span>
+                <span class="stat-value crystal-accent" data-stat="uptime">--</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Response Time</span>
+                <span class="stat-value crystal-accent" data-stat="latency">--</span>
               </div>
             </div>
           </div>
@@ -461,7 +494,7 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
 
     # Serve static frontend HTML/CSS/JS
     location / {
-        root /var/www/portfolio;
+        root /var/www/html;
         index index.html;
         try_files $uri $uri/ =404;
     }
@@ -484,15 +517,15 @@ k8sworker2    <span class="t-ok">Ready</span>    &lt;none&gt;
               </button>
               <div id="cfg-gunicorn" class="config-content" style="display: none">
                 <pre><code>[Unit]
-Description=Gunicorn instance to serve Flask API
+Description=Gunicorn instance to serve Cloud Resume API
 After=network.target
 
 [Service]
-User=www-data
+User=berengez_cloud
 Group=www-data
-WorkingDirectory=/var/www/portfolio/api
-Environment="PATH=/var/www/portfolio/api/venv/bin"
-ExecStart=/var/www/portfolio/api/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:5000 app:app
+WorkingDirectory=/home/berengez_cloud/api-backend
+Environment="PATH=/home/berengez_cloud/api-backend/venv/bin"
+ExecStart=/home/berengez_cloud/api-backend/venv/bin/gunicorn -w 3 -b 127.0.0.1:5000 app:app
 Restart=always
 
 [Install]
@@ -500,26 +533,16 @@ WantedBy=multi-user.target</code></pre>
               </div>
             </div>
           </div>
-
-          <!-- Lessons -->
-          <div class="bento-card span-3">
-            <h3 class="card-title">Lessons Learned</h3>
-            <ul class="check-list">
-              <li><strong>Networking:</strong> forced HTTP/2 on <code>cloudflared</code> to fix persistent 502 errors caused by UDP/QUIC NAT collisions.</li>
-              <li><strong>Orchestration:</strong> moved Sentinel from Docker Compose to a 3-node k3s cluster, which gives rolling updates for the API and a separate place for stateful data.</li>
-              <li><strong>Security:</strong> found and fixed an IDOR in my SOS API by binding every request to the logged-in session, then added CSRF protection and output escaping.</li>
-            </ul>
-          </div>
         </div>
       </section>
 
-      <!-- ============ 5. CONTACT ============= -->
+      <!-- ============ 6. CONTACT ============= -->
       <section id="contact" class="scroll-section">
         <div class="cta-block">
-          <h2>Wanna Reach Out?</h2>
+          <h2>Get in touch</h2>
           <p>I'd be glad to hear from you.</p>
           <a href="mailto:berengez@proton.me" class="cta-btn"
-            >Start a Conversation ✉</a
+            >Email me</a
           >
         </div>
       </section>
@@ -534,7 +557,7 @@ WantedBy=multi-user.target</code></pre>
     </main>
 
     <script src="java-script/app.js?v=5.0"></script>
-    <script src="java-script/dashboard.js?v=5.0"></script>
+    <script src="java-script/dashboard.js?v=5.2"></script>
     <script src="java-script/effects.js?v=5.0"></script>
   </body>
 </html>

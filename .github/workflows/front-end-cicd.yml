@@ -40,6 +40,9 @@ on:
     branches:
       - main # Default Branch to trigger the workflow
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: self-hosted
@@ -50,9 +53,32 @@ jobs:
 
       - name: Deploy to Nginx Web Folder
         run: |
-          rsync -av --exclude='.git' --exclude='.github' --exclude='.terraform' --exclude='*.tf*' --exclude='*.py' ./ /var/www/html/
+          # Only the files listed here are published
+          rsync -av index.html index.css java-script og-image.png Baraka-Pande-Berenge-CV.pdf /var/www/html/
 
       - name: Deploy Backend API
         run: |
-          mkdir -p /home/berengez_cloud/api-backend
-          cp app.py /home/berengez_cloud/api-backend/app.py
+          # Find the systemd service that is really serving the API, so the code
+          # always lands where Gunicorn loads it from
+          pid=$(pgrep -of 'gunicorn.*:5000') || { echo "::error::No Gunicorn process found on port 5000"; exit 1; }
+          unit=$(ps -o unit= -p "$pid" | tr -d ' ')
+          dir=$(systemctl show -p WorkingDirectory --value "$unit")
+          [ -d "$dir" ] || { echo "::error::No working directory set for service '$unit'"; exit 1; }
+          echo "Deploying to $dir, service $unit"
+
+          cp app.py "$dir/app.py"
+          echo "${GITHUB_SHA::7}" > "$dir/VERSION"
+          sudo -n systemctl restart "$unit"
+
+      - name: Verify the new API version is live
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS http://127.0.0.1:5000/api/telemetry | grep -q "${GITHUB_SHA::7}"; then
+              echo "API is running ${GITHUB_SHA::7}"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::The API is not running commit ${GITHUB_SHA::7}"
+          exit 1
+

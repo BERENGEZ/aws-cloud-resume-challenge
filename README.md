@@ -24,7 +24,7 @@ Initially, this project was built entirely on AWS using Terraform for automated 
 ### Historical AWS Architecture
 * **Frontend:** A responsive HTML/CSS/JS frontend hosted in an Amazon S3 bucket, distributed globally via an Amazon CloudFront CDN.
 * **Backend:** A serverless visitor counter triggered by an asynchronous JavaScript `fetch()` request. The request passed through an AWS API Gateway endpoint to an AWS Lambda function (Python 3.12), which updated a persistent counter in an Amazon DynamoDB NoSQL table.
-* **Automation:** A GitHub Actions pipeline automatically tested and deployed Terraform updates upon code push.
+* **Automation:** A GitHub Actions pipeline synced the frontend to S3 and cleared the CloudFront cache on every push. The backend was provisioned with Terraform.
 
 ### Technical Roadblocks Solved in AWS
 1. **CORS Pre-flight Issues:** Browsers initially blocked the website from reading data from the API endpoint. I resolved this by updating the Terraform routing configuration from a strict `GET` method to an `ANY` route catchment key, allowing the backend Python script to intercept `OPTIONS` pre-flight requests and respond with the correct Access-Control headers.
