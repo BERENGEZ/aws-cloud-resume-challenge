@@ -54,7 +54,7 @@ jobs:
       - name: Deploy to Nginx Web Folder
         run: |
           # Only the files listed here are published
-          rsync -av index.html index.css java-script og-image.png Baraka-Pande-Berenge-CV.pdf /var/www/html/
+          rsync -av index.html index.css java-script og-image.png Baraka-Berenge-CV.pdf /var/www/html/
 
       - name: Deploy Backend API
         run: |
